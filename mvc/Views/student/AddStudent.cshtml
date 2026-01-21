@@ -1,0 +1,30 @@
+﻿@model WebApplication1.Models.student
+
+@{
+    ViewBag.Title = "AddStudent";
+}
+
+<h2>Add Student</h2>
+
+@using (Html.BeginForm("AddStudent", "Student", FormMethod.Post))
+{
+    <div>
+        <label>Name</label>
+        @Html.TextBoxFor(m => m.studentname)
+        @Html.ValidationMessageFor(m => m.studentname)
+    </div>
+
+    <br />
+
+    <div>
+        <label>City</label>
+        @Html.TextBoxFor(m => m.studentcity)
+        @Html.ValidationMessageFor(m => m.studentcity)
+    </div>
+
+    <br />
+
+    <button type="submit">Register</button>
+}
+
+<span style="color:green">@ViewBag.msg</span>
